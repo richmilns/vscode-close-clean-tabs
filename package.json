@@ -1,0 +1,64 @@
+{
+    "name": "close-clean-tabs",
+    "displayName": "Close Clean Tabs",
+    "description": "Closes open editor tabs that have no diagnostics/problems.",
+    "version": "0.1.0",
+    "publisher": "richmilns",
+    "repository": "https://github.com/richmilns/vscode-close-clean-tabs.git",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onCommand:closeCleanTabs.closeEditorsWithoutProblems"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "closeCleanTabs.closeEditorsWithoutProblems",
+                "title": "Close Editors Without Problems"
+            }
+        ],
+        "configuration": {
+            "title": "Close Clean Tabs",
+            "properties": {
+                "closeCleanTabs.includeWarnings": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "When true, warnings count as problems and the file will remain open."
+                },
+                "closeCleanTabs.closeDirtyFiles": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "When false, unsaved files are never closed."
+                },
+                "closeCleanTabs.excludedPaths": {
+                    "type": "array",
+                    "default": [
+                        "/vendor/",
+                        "/node_modules/"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Path fragments to exclude from automatic closing."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "vscode:prepublish": "npm run compile",
+        "package": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.14.0",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.4.5",
+        "@vscode/vsce": "^2.15.0"
+    }
+}
